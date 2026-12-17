@@ -1,0 +1,105 @@
+# Escaparate Digital Nueva Granada: sincroniza cada hora y publica en GitHub Pages.
+name: Escaparate (sync + Pages)
+
+on:
+  schedule:
+    # Cada hora en el minuto 17 (GitHub puede retrasarlo unos minutos).
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+# Nunca dos ejecuciones a la vez; la que llega espera a que termine la anterior.
+concurrency:
+  group: escaparate
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      sync: ${{ steps.sync.outcome }}
+    steps:
+      - name: Código y configuración (main)
+        uses: actions/checkout@v4
+
+      - name: Estado del sync (rama estado)
+        uses: actions/checkout@v4
+        with:
+          ref: estado
+          path: estado
+
+      - name: Caducidad del destacado
+        run: |
+          python3 build_site.py --expire-config
+          if ! git diff --quiet -- data/config.json; then
+            git config user.name "escaparate-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/config.json
+            git commit -m "Destacado caducado: enabled=false"
+            git push origin HEAD:main
+          fi
+
+      - name: Sincronizar con el buscador público
+        id: sync
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          SYNC_STATE_DIR: ${{ github.workspace }}/estado
+          SYNC_CONFIG: ${{ github.workspace }}/data/config.json
+        run: python3 -u sync.py
+
+      - name: Guardar estado (sin nombres de agencia)
+        if: always()
+        working-directory: estado
+        run: |
+          python3 - <<'PY'
+          import json
+          s = json.load(open("state.json"))
+          for r in s.get("listings", {}).values():
+              for f in ("agency", "title", "id", "sourceSyncedAt", "isExclusive", "photoCount"):
+                  r.pop(f, None)
+          json.dump(s, open("state.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          if grep -q '"agency"' state.json listings.json; then echo "campo agency presente"; exit 1; fi
+          git config user.name "escaparate-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Un único commit en la rama estado (no crece el historial).
+          git checkout --orphan estado-nuevo
+          git add -A
+          git commit -q -m "Estado $(date -u +%Y-%m-%dT%H:%MZ) sync=${{ steps.sync.outcome }}"
+          git push -f origin estado-nuevo:estado
+
+      - name: Construir la web
+        run: python3 build_site.py --state estado --out _site
+
+      - name: Subir artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  aviso:
+    # Si el sync falló, la web sigue con los últimos datos válidos, pero la ejecución sale en rojo.
+    needs: [build, deploy]
+    if: needs.build.outputs.sync != 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "El sync no terminó bien (${{ needs.build.outputs.sync }}); se publicaron los últimos datos válidos."
+          exit 1

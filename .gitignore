@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+_site/
+estado/
+.env
+.env.*
+data/state.json
+data/status.json
+data/listings.json
+data/admin_password.txt

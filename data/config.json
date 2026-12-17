@@ -1,0 +1,50 @@
+{
+ "slideSeconds": 15,
+ "photosPerListing": 3,
+ "promoEvery": 8,
+ "promoSeconds": 10,
+ "refreshMinutes": 10,
+ "featured": [],
+ "excluded": [],
+ "approvedDoubtful": [],
+ "promos": [
+  {
+   "title": "¿QUIERES VENDER TU CASA?",
+   "subtitle": "Confía en Inmobiliaria Nueva Granada."
+  },
+  {
+   "title": "TU PRÓXIMA CASA PUEDE ESTAR AQUÍ.",
+   "subtitle": "Descubre nuestras oportunidades inmobiliarias."
+  },
+  {
+   "title": "¿CUÁNTO VALE TU VIVIENDA?",
+   "subtitle": "Consúltanos y descubre su valor de mercado."
+  }
+ ],
+ "brand": {
+  "name": "Inmobiliaria Nueva Granada",
+  "logoUrl": "logo.png",
+  "phone": "678 960 848",
+  "web": "www.nuevagranada.es",
+  "qrUrl": "qr.png",
+  "logoSmUrl": "logo-sm.png"
+ },
+ "special": {
+  "enabled": true,
+  "every": 3,
+  "startsAt": "2026-12-10T11:41:00Z",
+  "endsAt": "2026-12-17T11:41:00Z",
+  "seconds": 51,
+  "videoUrl": "media/ng3350-v2.mp4",
+  "photoUrl": "media/ng3350-v1.jpg",
+  "badge": "DESTACADO",
+  "offerType": "Piso",
+  "zone": "Recoletos",
+  "city": "Granada",
+  "builtArea": 84,
+  "rooms": 3,
+  "bathrooms": 1,
+  "salePrice": 245000,
+  "ref": "NG3350"
+ }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Escaparate Nueva Granada</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div id="stage">
+  <div id="listing" class="screen">
+    <div class="photo" id="ph0"></div>
+    <div class="photo" id="ph1"></div>
+    <div class="shade"></div>
+    <div id="badge" class="badge hidden">DESTACADO</div>
+    <div id="flogoWrap" class="ficha-logo hidden"><img id="flogo" alt="Nueva Granada Inmobiliaria"></div>
+    <div id="info" class="info">
+      <div class="price" id="price"></div>
+      <div class="type-loc"><span id="otype"></span><span class="sep" id="sep1"> · </span><span id="loc"></span></div>
+      <div class="stats" id="stats"></div>
+      <div class="meta"><span id="ref"></span><span id="brandline">Infórmate en Inmobiliaria Nueva Granada</span></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div id="special" class="screen special">
+    <video id="svideo" class="svideo" muted="muted" playsinline="playsinline" webkit-playsinline="webkit-playsinline" preload="auto"></video>
+    <div id="sphoto" class="sphoto"></div>
+    <div class="shade"></div>
+    <div class="special-frame" aria-hidden="true"></div>
+    <div class="badge special-badge" id="sbadge">DESTACADO</div>
+    <div class="ficha-logo" id="slogoWrap"><img id="slogo" alt="Nueva Granada Inmobiliaria"></div>
+    <div class="info special-info">
+      <div class="price" id="sprice"></div>
+      <div class="type-loc"><span id="sotype"></span><span class="sep" id="ssep"> · </span><span id="sloc"></span></div>
+      <div class="stats" id="sstats"></div>
+      <div class="meta"><span id="sref"></span><span id="sbrand">Infórmate en Inmobiliaria Nueva Granada</span></div>
+    </div>
+  </div>
+
+  <div id="promo" class="screen promo">
+    <div class="promo-inner">
+      <div class="promo-brand">
+        <img id="plogo" class="hidden" alt="Nueva Granada Inmobiliaria">
+        <div class="promo-name hidden" id="pname"></div>
+      </div>
+      <div class="promo-rule"></div>
+      <div class="promo-title" id="ptitle"></div>
+      <div class="promo-sub" id="psub"></div>
+      <div class="promo-contact">
+        <span id="pphone" class="hidden pphone"></span>
+        <span id="pweb" class="hidden pweb"></span>
+      </div>
+    </div>
+    <div id="pqrwrap" class="qrwrap hidden">
+      <img id="pqr" class="qr" alt="Código QR de www.nuevagranada.es">
+    </div>
+  </div>
+</div>
+<script src="player.js"></script>
+</body>
+</html>

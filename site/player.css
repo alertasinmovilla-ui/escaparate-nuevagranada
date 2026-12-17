@@ -1,0 +1,83 @@
+/* Diseñado para 1920x1080 lógico; se escala por JS a la pantalla real. Sin grid, solo flexbox y opacity.
+   Color de acento: turquesa de marca #12CECD (RGB 18,206,205 del logotipo). */
+html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#0f1b2d; cursor:none; }
+body { font-family: "SamsungOne", "Helvetica Neue", Helvetica, Arial, sans-serif; color:#fff; -webkit-font-smoothing:antialiased; }
+#stage { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; background:#0f1b2d;
+  -webkit-transform-origin:0 0; transform-origin:0 0; }
+.screen { position:absolute; left:0; top:0; width:1920px; height:1080px; opacity:0;
+  -webkit-transition:opacity 1.2s ease; transition:opacity 1.2s ease; }
+.screen.on { opacity:1; }
+.photo { position:absolute; left:0; top:0; width:1920px; height:1080px; background-color:#0f1b2d;
+  background-position:center center; background-size:cover; background-repeat:no-repeat; opacity:0;
+  -webkit-transition:opacity 1.5s ease; transition:opacity 1.5s ease; }
+.photo.on { opacity:1; }
+.shade { position:absolute; left:0; right:0; bottom:0; height:520px;
+  background:-webkit-linear-gradient(top, rgba(8,16,28,0) 0%, rgba(8,16,28,.72) 45%, rgba(8,16,28,.92) 100%);
+  background:linear-gradient(to bottom, rgba(8,16,28,0) 0%, rgba(8,16,28,.72) 45%, rgba(8,16,28,.92) 100%); }
+.info { position:absolute; left:90px; right:90px; bottom:70px;
+  -webkit-transition:opacity .8s ease; transition:opacity .8s ease; }
+.info.fade { opacity:0; }
+/* El precio permanece blanco: máximo contraste para leerlo desde la calle. */
+.price { font-size:132px; font-weight:800; line-height:1; letter-spacing:-2px; color:#fff;
+  text-shadow:0 4px 18px rgba(0,0,0,.45); }
+.type-loc { margin-top:18px; font-size:54px; font-weight:600; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#otype { color:#12CECD; }
+.stats { margin-top:22px; display:-webkit-box; display:-webkit-flex; display:flex; -webkit-flex-wrap:wrap; flex-wrap:wrap; }
+.stat { font-size:50px; font-weight:600; margin-right:64px; line-height:1.2; }
+.stat b { font-weight:800; }
+.stat small { font-size:38px; font-weight:400; color:#d5dbe3; margin-left:10px; }
+.meta { margin-top:22px; font-size:32px; color:#c8d0da; }
+#ref { margin-right:48px; }
+.badge { position:absolute; left:90px; top:70px; background:#12CECD; color:#0f1b2d; font-size:34px; font-weight:800;
+  letter-spacing:3px; padding:14px 28px; border-radius:6px; }
+.ficha-logo { position:absolute; right:64px; top:48px; padding:10px 12px; background:rgba(15,27,45,.58); border-radius:12px; }
+.ficha-logo img { display:block; height:128px; width:auto; }
+.hidden { display:none !important; }
+.dots { position:absolute; right:90px; bottom:84px; }
+.dots span { display:inline-block; width:20px; height:20px; border-radius:10px; margin-left:14px; background:rgba(255,255,255,.35); }
+.dots span.on { background:#12CECD; }
+/* Promo: fondo oscuro (el logo ya tiene fondo transparente; el turquesa contrasta bien). */
+.promo { background:#0f1b2d;
+  background:-webkit-linear-gradient(135deg, #0f1b2d 0%, #163047 55%, #0e3a40 100%);
+  background:linear-gradient(135deg, #0f1b2d 0%, #163047 55%, #0e3a40 100%); }
+.promo-inner { position:absolute; left:110px; right:520px; top:0; bottom:0;
+  display:-webkit-box; display:-webkit-flex; display:flex; -webkit-box-orient:vertical; -webkit-flex-direction:column; flex-direction:column;
+  -webkit-box-pack:center; -webkit-justify-content:center; justify-content:center; }
+.promo-brand { margin:0 0 28px 0; }
+.promo-brand img { display:block; height:240px; width:auto; max-width:260px; }
+.promo-name { font-size:52px; font-weight:700; color:#12CECD; letter-spacing:1px; }
+.promo-rule { width:180px; height:10px; background:#12CECD; margin-bottom:40px; }
+.promo-title { font-size:108px; font-weight:800; line-height:1.05; letter-spacing:-1px; max-width:1280px; }
+.promo-sub { font-size:54px; font-weight:400; color:#dbe3ee; margin-top:28px; max-width:1280px; line-height:1.2; }
+.promo-contact { margin-top:52px; font-size:56px; font-weight:700; letter-spacing:0.5px;
+  display:-webkit-box; display:-webkit-flex; display:flex; -webkit-box-align:baseline; -webkit-align-items:baseline; align-items:baseline; -webkit-flex-wrap:wrap; flex-wrap:wrap; }
+.promo-contact span { margin-right:56px; }
+.pphone { color:#fff; }
+.pweb { color:#12CECD; }
+.qrwrap { position:absolute; right:90px; top:50%; width:380px; margin-top:-190px; background:#fff; padding:18px; border-radius:16px;
+  -webkit-box-sizing:border-box; box-sizing:border-box; }
+.qrwrap .qr { display:block; width:100%; height:auto; }
+
+/* Destacado especial NG3350 (temporal). Todo el texto en negrita. */
+.svideo, .sphoto { position:absolute; left:0; top:0; width:1920px; height:1080px; background-color:#0f1b2d; }
+.svideo { object-fit:cover; -o-object-fit:cover; }
+.sphoto { background-position:center center; background-size:cover; background-repeat:no-repeat; opacity:0; }
+.sphoto.on { opacity:1; }
+.special-badge { background:#12CECD; color:#0f1b2d; font-weight:800; font-size:42px; letter-spacing:4px; padding:16px 36px; }
+.special-info, .special-info .price, .special-info .type-loc, .special-info .stat, .special-info .stat b,
+.special-info .stat small, .special-info .meta, .special-info span { font-weight:800; }
+.special-info .stat small { color:#ffffff; }
+.special-info .meta { color:#ffffff; font-size:36px; }
+
+#sref { margin-right:48px; }
+
+/* Vista previa: borde fino con fulgor blanco/dorado SOLO en el destacado NG3350. Sin filtros. */
+.special-frame { position:absolute; left:14px; top:14px; width:1886px; height:1046px; pointer-events:none;
+  border:3px solid #f3e2b3;
+  -webkit-box-shadow: 0 0 6px 1px rgba(255,255,255,.95), 0 0 18px 4px rgba(255,255,255,.55), 0 0 34px 8px rgba(222,184,92,.75),
+    inset 0 0 6px 1px rgba(255,255,255,.85), inset 0 0 22px 4px rgba(232,200,120,.55);
+  box-shadow: 0 0 6px 1px rgba(255,255,255,.95), 0 0 18px 4px rgba(255,255,255,.55), 0 0 34px 8px rgba(222,184,92,.75),
+    inset 0 0 6px 1px rgba(255,255,255,.85), inset 0 0 22px 4px rgba(232,200,120,.55);
+  -webkit-animation: specialGlow 4s ease-in-out infinite; animation: specialGlow 4s ease-in-out infinite; }
+@-webkit-keyframes specialGlow { 0%,100% { opacity:.78; } 50% { opacity:1; } }
+@keyframes specialGlow { 0%,100% { opacity:.78; } 50% { opacity:1; } }
