@@ -30,7 +30,7 @@
   "logoSmUrl": "logo-sm.png"
  },
  "special": {
-  "enabled": true,
+  "enabled": false,
   "every": 3,
   "startsAt": "2026-12-10T11:41:00Z",
   "endsAt": "2026-12-17T11:41:00Z",
